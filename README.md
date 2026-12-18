@@ -14,6 +14,15 @@ cache that's auto-populated on first run from official upstream sources
 `.cfg` scripts that match that build, and quartiq's bscan_spi proxies).
 No manual install of OpenOCD, libusb, or proxy bitstreams.
 
+> **Disclaimer — educational / offline use.** These scripts are provided
+> for education, personal experimentation, and offline bring-up/repair of
+> FPGA hardware you own or are authorized to work on. Reading the Device
+> DNA and flashing SPI bitstreams are standard, vendor-documented JTAG
+> operations. Use them only on your own devices or where you have explicit
+> permission, and in accordance with the licenses of the third-party
+> files they download (listed below) and any applicable law. No warranty:
+> JTAG/flash operations can brick hardware — you run them at your own risk.
+
 > **Note:** the `.cfg` files come from the same WCH-patched openocd
 > build, **not** from openocd-org/openocd mainline. Mainline has no
 > `xilinx-xc7.cfg` at all, and its `jtagspi.cfg` uses newer command

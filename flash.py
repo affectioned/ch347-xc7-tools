@@ -8,6 +8,11 @@ files (in directories passed via --search-dir, defaulting to the script
 dir), verifies each bitstream targets the same chip family, picks the
 newest match, confirms once, and flashes it through a bscan_spi proxy.
 
+For education, personal experimentation, and offline bring-up/repair of
+FPGA hardware you own or are authorized to work on. Flashing is a
+standard JTAG operation; use it only on your own devices or where you
+have explicit permission. No warranty — a bad flash can brick a board.
+
 Vendored binaries are auto-downloaded on first run from official
 upstream sources into `.ch347_runtime/` next to the script:
     - openocd.exe + DLLs + xilinx-xc7.cfg + jtagspi.cfg from

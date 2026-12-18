@@ -12,6 +12,11 @@ configure, the device is held in reset, or PCIe enumeration is broken.
 Common uses: per-card licensing / "dongle" anti-clone protection,
 per-die calibration data lookup, RMA tracking.
 
+For education, personal experimentation, and offline bring-up of FPGA
+hardware you own or are authorized to work on. Reading the DNA is a
+standard, vendor-documented JTAG operation; use it only on your own
+devices or where you have explicit permission.
+
 On first run this downloads OpenOCD + a few cfg files from official
 upstream sources into `.ch347_runtime/` next to the script:
 
