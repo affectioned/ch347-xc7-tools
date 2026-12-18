@@ -111,7 +111,7 @@ IDCODE_RE = re.compile(r"tap/device found:\s*0x([0-9a-fA-F]+)")
 SCRIPT_DIR = Path(__file__).resolve().parent
 CACHE_DIR = SCRIPT_DIR / CACHE_DIR_NAME
 
-SPEED_KHZ = 10000
+SPEED_KHZ = 2000
 
 PROBE_CFG_TEMPLATE = """\
 adapter driver ch347

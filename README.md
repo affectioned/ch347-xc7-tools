@@ -137,8 +137,8 @@ proxy. What it does, in order:
    selection (catches a wrong-chip `.bin` pasted at the override
    prompt). **Refuses to flash on mismatch** rather than bricking boot.
 5. **Flash** — runs `openocd flash write_image erase ...` against the
-   matching `bscan_spi_xc7a<part>.bit` proxy. ~7 s for a typical
-   xc7a75t bitstream at 10 MHz JTAG.
+   matching `bscan_spi_xc7a<part>.bit` proxy. Runs at 2 MHz JTAG by
+   default for headroom on long or noisy cables.
 
 Skip the auto-detect with `--bitstream FILE` if you already know what
 you want flashed. The IDCODE check still runs — the script will not
@@ -175,12 +175,14 @@ flash time.
 | `openocd timed out after 30s` | CH347 driver missing, JTAG cable on the wrong header, or FPGA not powered |
 | `JTAG-DP STICKY ERROR` / wrong IDCODE | Bitstream targets a different chip — `flash.py` will catch this and refuse to write |
 | First-run download fails | Behind a corporate proxy / no internet; fetch the missing files manually and drop them into `.ch347_runtime/` |
-| Flash "verify failed" mid-write | Cable too long for 10 MHz — drop `SPEED_KHZ` near the top of `flash.py` to 5000 or 2000 |
+| Flash "verify failed" mid-write / truncated DNA read | Cable too long or noisy — lower the JTAG speed further (`SPEED_KHZ` in `flash.py`, `adapter speed` in `read-dna.py`) to 1000 |
 | `couldn't find an IDCODE write in <foo>.bin` | Not a Xilinx 7-series `.bin`, or it's bit-reversed (`.bit` vs `.bin`), or corrupt |
 
-JTAG speed is hardcoded to 10 MHz. CH347 silently rounds up to 15 MHz —
-its divider has no 10 MHz tap, harmless. Edit `SPEED_KHZ` if you need
-to drop it for a long cable or unreliable signal integrity.
+JTAG speed is 2 MHz in both scripts (`SPEED_KHZ = 2000` in `flash.py`,
+`adapter speed 2000` in `read-dna.py`). Higher settings (5–10 MHz) are
+possible on short, good cables, but CH347 rounds 10 MHz up to 15 MHz and
+can corrupt DR scans / SPI writes on noisy wiring. Raise both if you
+want more speed and your cable is clean.
 
 ## Where the vendored files come from
 

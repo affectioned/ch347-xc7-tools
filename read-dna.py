@@ -90,7 +90,7 @@ DOWNLOADS = [
 INIT_CFG = """\
 adapter driver ch347
 ch347 vid_pid 0x1a86 0x55dd
-adapter speed 10000
+adapter speed 2000
 
 source xilinx-dna.cfg
 source xilinx-xc7.cfg
